@@ -132,11 +132,11 @@
       ]},
     { key:"inicial", title:"¿Cuánto tienes para la inicial?", help:"Lo que puedes poner ahora, no lo que ganas al mes.",
       opts:[
-        {v:"menos de S/ 10,000", l:"Menos de S/ 10,000", tier:0},
-        {v:"entre S/ 10,000 y S/ 20,000", l:"S/ 10,000 a S/ 20,000", tier:1},
-        {v:"entre S/ 20,000 y S/ 30,000", l:"S/ 20,000 a S/ 30,000", tier:2},
-        {v:"entre S/ 30,000 y S/ 45,000", l:"S/ 30,000 a S/ 45,000", tier:3},
-        {v:"más de S/ 45,000", l:"Más de S/ 45,000", tier:4}
+        {v:"menos de S/ 3,000", l:"Menos de S/ 3,000", tier:0},
+        {v:"entre S/ 3,000 y S/ 10,000", l:"S/ 3,000 a S/ 10,000", s:"Me alcanza para empezar a aportar", tier:1},
+        {v:"entre S/ 10,000 y S/ 20,000", l:"S/ 10,000 a S/ 20,000", tier:2},
+        {v:"entre S/ 20,000 y S/ 30,000", l:"S/ 20,000 a S/ 30,000", tier:3},
+        {v:"más de S/ 30,000", l:"Más de S/ 30,000", tier:4}
       ]},
     { key:"plazo", title:"¿Para cuándo lo necesitas?", help:"Sé sincero, así no te hago perder tiempo.",
       opts:[
@@ -211,16 +211,20 @@
 
   elBack.onclick = function(){ if (step > 0){ step--; render(); } };
 
+  var TICK = '<svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+
   var TIER_TXT = [
     "",
-    "Con esa inicial entras a autos de ciudad, y si sumas un poco más alcanzas un sedán 0 km.",
-    "Con esa inicial te alcanza un sedán 0 km, y llegando al tope, una SUV.",
+    "Con ese monto todavía no te llevas la unidad este mes, pero sí te alcanza para <b>empezar tu plan</b>: pagas la inscripción más tu primera cuota y desde ahí ya estás adentro, aportando a tu vehículo.",
+    "Con esa inicial te alcanza un auto de ciudad o un sedán 0 km, y si sumas un poco más, una SUV.",
     "Con esa inicial te alcanza una SUV 0 km o un vehículo de 3 filas.",
     "Con esa inicial te alcanza un familiar de 3 filas o una camioneta 0 km."
   ];
 
   function finish(){
-    var pasa = (A.tier >= 1) && (A.hot === true);
+    var pasa   = (A.tier >= 1) && (A.hot === true);
+    var ahorro = (A.tier === 1);
+    var ruta   = ahorro ? "ahorro" : "inmediato";
     elProg.classList.add("hidden");
     elCard.classList.add("q-res");
     if (pasa) elCard.classList.add("q-ok");
@@ -232,30 +236,37 @@
       '</div>';
 
     if (pasa){
-      var msg = "Hola Yehison, soy " + A.nombre + ". Busco " + A.tipo +
-                ", tengo " + A.inicial + " de inicial y lo necesito " + A.plazo + ".";
+      var msg = ahorro
+        ? "Hola Yehison, soy " + A.nombre + ". Busco " + A.tipo + ", tengo " + A.inicial +
+          " y quiero empezar aportando la inscripción más mi primera cuota. Lo veo " + A.plazo + "."
+        : "Hola Yehison, soy " + A.nombre + ". Busco " + A.tipo +
+          ", tengo " + A.inicial + " de inicial y lo necesito " + A.plazo + ".";
       var link = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
       elCard.innerHTML =
-        '<span class="q-badge q-badge-ok">Sí te alcanza</span>' +
-        '<h2>' + A.nombre + ', tengo opciones para ti</h2>' +
+        '<span class="q-badge q-badge-ok">' + (ahorro ? 'Puedes empezar ya' : 'Sí te alcanza') + '</span>' +
+        '<h2>' + A.nombre + (ahorro ? ', puedes empezar tu plan' : ', tengo opciones para ti') + '</h2>' +
         chips +
         '<p class="q-help">' + TIER_TXT[A.tier] + '</p>' +
         '<ul class="q-list">' +
-          '<li><svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Te armo el <b>cálculo exacto</b> de tu inicial y tu cuota.</span></li>' +
-          '<li><svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Comparamos <b>banco, caja y fondo colectivo</b> con tu perfil.</span></li>' +
-          '<li><svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Si quieres, lo vemos en el <b>patio Perumotor, Paucarpata</b>.</span></li>' +
+          (ahorro
+            ? '<li>' + TICK + '<span>Te digo <b>cuánto es exactamente</b> la inscripción y tu primera cuota.</span></li>' +
+              '<li>' + TICK + '<span>Vemos a qué <b>unidad 0 km</b> apuntas y de cuánto sería tu cuota fija.</span></li>' +
+              '<li>' + TICK + '<span>Te explico sin adornos <b>cuándo recibes la unidad</b> y de qué depende.</span></li>'
+            : '<li>' + TICK + '<span>Te armo el <b>cálculo exacto</b> de tu inicial y tu cuota.</span></li>' +
+              '<li>' + TICK + '<span>Comparamos <b>banco, caja y fondo colectivo</b> con tu perfil.</span></li>' +
+              '<li>' + TICK + '<span>Si quieres, lo vemos en el <b>patio Perumotor, Paucarpata</b>.</span></li>') +
         '</ul>' +
         '<a class="btn btn-primary btn-xl btn-block" id="waBtn" style="margin-top:26px" href="' + link + '" target="_blank" rel="noopener">' +
           '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>' +
           'Enviar mis datos por WhatsApp</a>' +
         '<div class="q-side"><a class="btn btn-ghost btn-block" href="/#catalogo">Mientras tanto, ver el catálogo</a></div>' +
         '<p class="q-note">Escribe Yehison Cerpa, asesor Maquilink. Atiendo de lunes a viernes de 9 am a 5 pm y sábados de 9 am a 1 pm. Montos referenciales, sujetos a evaluación y contrato.</p>';
-      ev("califica_pasa", {tier:A.tier, plazo:A.plazo});
+      ev("califica_pasa", {tier:A.tier, plazo:A.plazo, ruta:ruta});
       var wb = document.getElementById("waBtn");
-      if (wb) wb.addEventListener("click", function(){ ev("califica_whatsapp", {tier:A.tier}); });
+      if (wb) wb.addEventListener("click", function(){ ev("califica_whatsapp", {tier:A.tier, ruta:ruta}); });
     } else {
       var motivo = (A.tier === 0)
-        ? 'Con menos de S/ 10,000 de inicial todavía no alcanza para llevarte un 0 km. Para el plan en que te lo llevas el mismo mes necesitas desde unos <b>S/ 20,000</b>.'
+        ? 'Con menos de S/ 3,000 todavía no se puede arrancar. Para <b>empezar a aportar</b> necesitas desde unos <b>S/ 2,600</b> entre inscripción y primera cuota, y para <b>llevarte la unidad este mes</b>, desde unos <b>S/ 20,000</b>.'
         : 'Si todavía estás viendo, no te voy a llenar el WhatsApp. Mira el catálogo con calma y los precios reales.';
       elCard.innerHTML =
         '<span class="q-badge q-badge-wait">Todavía no es tu momento</span>' +
@@ -263,9 +274,9 @@
         chips +
         '<p class="q-help">' + motivo + '</p>' +
         '<ul class="q-list">' +
-          '<li><svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Revisa el <b>catálogo con precios</b> y juega con el simulador.</span></li>' +
-          '<li><svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Lee qué <b>requisitos</b> te van a pedir, así llegas listo.</span></li>' +
-          '<li><svg class="q-tick ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Cuando tengas la inicial, <b>vuelve aquí</b> y te atiendo.</span></li>' +
+          '<li>' + TICK + '<span>Revisa el <b>catálogo con precios</b> y juega con el simulador.</span></li>' +
+          '<li>' + TICK + '<span>Lee qué <b>requisitos</b> te van a pedir, así llegas listo.</span></li>' +
+          '<li>' + TICK + '<span>Cuando tengas la inicial, <b>vuelve aquí</b> y te atiendo.</span></li>' +
         '</ul>' +
         '<div class="q-side" style="margin-top:26px">' +
           '<a class="btn btn-primary btn-lg btn-block" href="/#simulador">Usar el simulador</a>' +
