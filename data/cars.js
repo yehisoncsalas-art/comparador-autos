@@ -1,4 +1,4 @@
-// build: 2026-11-28 (Hyundai lista nov 2026)
+// build: 2026-12-08 (fotos de anuncios)
 const CARS = [
   {
     "id": "byd-atto-8",
@@ -3310,6 +3310,7 @@ const CARS = [
       "seats": "Cuero"
     },
     "images": [
+      "data/images/ad-tiggo8pro.jpg",
       "data/images/1RRWF2Glw0y5e6Cu0cWor-V38yiNl9y99.jpg"
     ],
     "planEligible": true,
@@ -3633,6 +3634,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
+      "data/images/ad-groove.jpg",
       "data/images/1ar_e1HB99yG90_CupFgMXSp_h7HtwXoR.jpg"
     ],
     "planEligible": true,
@@ -6910,6 +6912,7 @@ const CARS = [
       "seats": "Eco cuero"
     },
     "images": [
+      "data/images/ad-jolion.jpg",
       "data/images/1QqiF5JxP1FVTfxQwS-rpbNI01GjqgRGC.jpg"
     ],
     "planEligible": true,
@@ -7053,7 +7056,8 @@ const CARS = [
       "seats": "5 adultos"
     },
     "images": [
-      "data/images/1DuVNQATobQFX-ZpcW2RLKPfRPgswOclg.jpg"
+      "data/images/1DuVNQATobQFX-ZpcW2RLKPfRPgswOclg.jpg",
+      "data/images/ad-jolion-max.jpg"
     ],
     "planEligible": true,
     "planTypes": "Solo SUV",
@@ -13359,6 +13363,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
+      "data/images/ad-x50.jpg",
       "data/images/1NEdwA2K58Qs9wOn8xt9t93leE7H7QZu3.jpg"
     ],
     "planEligible": true,
@@ -13464,6 +13469,7 @@ const CARS = [
     },
     "images": [
       "data/images/maqui-x70.jpg",
+      "data/images/ad-x70fl.jpg",
       "https://lh3.googleusercontent.com/d/1ofr7_lHltuovkE9Lwl3HmaPVj-rLs3t_",
       "data/images/1mg1EA6OmxpI894EoXfxjl5JOYKTXfdaW.jpg"
     ],
@@ -15227,6 +15233,7 @@ const CARS = [
     },
     "images": [
       "data/images/maqui-sportage.jpg",
+      "data/images/ad-sportage-verde.jpg",
       "data/images/1F1lj-_dYM4SAPEIH0G0E4kANnZRFkAcS.jpg"
     ],
     "planEligible": true,
@@ -16534,6 +16541,7 @@ const CARS = [
       "seats": "Tela / Cuero"
     },
     "images": [
+      "data/images/ad-cx30.jpg",
       "data/images/1dxxkz4jTocA8moz8FBNherqOBLhe0fhw.jpg"
     ],
     "planEligible": true,
@@ -18672,6 +18680,7 @@ const CARS = [
       "seats": "Tela/Cuero"
     },
     "images": [
+      "data/images/ad-c5.jpg",
       "data/images/17qpXDnyqadr0s2X4xtHure4T9rIVm0Wo.jpg"
     ],
     "planEligible": true,
@@ -18724,6 +18733,7 @@ const CARS = [
       "seats": "Cuero"
     },
     "images": [
+      "data/images/ad-c7.jpg",
       "data/images/1Rzea-5Eil0-sW6DpLC8knZ5Vt9qIe8-8.jpg"
     ],
     "planEligible": true,
@@ -20321,6 +20331,7 @@ const CARS = [
       "seats": "7 adultos"
     },
     "images": [
+      "data/images/ad-s07m.jpg",
       "https://lh3.googleusercontent.com/d/1j3rAVIUZo5ULpvNjcUSAxIqmjq9Bsd4_"
     ],
     "planEligible": null,
@@ -24036,6 +24047,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
+      "data/images/ad-yaris.jpg",
       "data/images/18yiLFOxL-GmXin75aV_-An_pEFXfjJJk.jpg"
     ],
     "planEligible": true,
