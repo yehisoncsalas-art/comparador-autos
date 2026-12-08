@@ -4,7 +4,7 @@
   'use strict';
 
   // 1) Pestañas del simulador: aria-selected sigue a la clase .active que maneja app.js
-  var tabs = [document.getElementById('calcTabPronto'), document.getElementById('calcTabTardio')];
+  var tabs = [document.getElementById('calcTabPronto'), document.getElementById('calcTabPronto18'), document.getElementById('calcTabTardio')];
   function syncTabs() {
     tabs.forEach(function (t) { if (t) t.setAttribute('aria-selected', t.classList.contains('active') ? 'true' : 'false'); });
   }

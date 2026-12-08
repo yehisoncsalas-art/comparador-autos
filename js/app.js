@@ -43,6 +43,8 @@ const el = {
   calcSection: document.getElementById('calcSection'),
   calcTabPronto: document.getElementById('calcTabPronto'),
   calcTabTardio: document.getElementById('calcTabTardio'),
+  calcTabPronto18: document.getElementById('calcTabPronto18'),
+  prontoEntradaLabel: document.getElementById('prontoEntradaLabel'),
   calcGridPronto: document.getElementById('calcGridPronto'),
   calcGridTardio: document.getElementById('calcGridTardio'),
   calcCertPronto: document.getElementById('calcCertPronto'),
@@ -171,9 +173,14 @@ function populateCalcCertSelects() {
   });
 }
 
+// Cuotas que se adelantan en Auto Pronto: 24 (plan estándar) o 18 (entrada menor, cuota más alta)
+let prontoAdelanto = 24;
+
 function switchCalcTab(plan) {
-  const isPronto = plan === 'pronto';
-  el.calcTabPronto.classList.toggle('active', isPronto);
+  const isPronto = plan === 'pronto' || plan === 'pronto18';
+  prontoAdelanto = plan === 'pronto18' ? 18 : 24;
+  el.calcTabPronto.classList.toggle('active', plan === 'pronto');
+  if (el.calcTabPronto18) el.calcTabPronto18.classList.toggle('active', plan === 'pronto18');
   el.calcTabTardio.classList.toggle('active', !isPronto);
   el.calcGridPronto.classList.toggle('hidden', !isPronto);
   el.calcGridTardio.classList.toggle('hidden', isPronto);
@@ -182,10 +189,14 @@ function switchCalcTab(plan) {
   if (isPronto) calculatePronto(true); else calculateTardio(true);
 }
 
-function calcularAutoPronto(row) {
-  const entrada = row.ins + 24 * row.cuota;
-  const total = row.ins + 60 * row.cuota;
-  return { entrada, cuota: row.cuota, cuotasRestantes: 36, total };
+// Adelanto de 18 cuotas: el plan de 60 se paga en 54 cuotas (18 + 36),
+// así que la cuota sube a cuota × 60 ÷ 54 y el total no cambia.
+function calcularAutoPronto(row, adelanto = 24) {
+  const cuotasTotales = adelanto + 36;
+  const cuota = adelanto === 24 ? row.cuota : row.cuota * 60 / cuotasTotales;
+  const entrada = row.ins + adelanto * cuota;
+  const total = row.ins + cuotasTotales * cuota;
+  return { entrada, cuota, cuotasRestantes: 36, total, adelanto };
 }
 
 function calcularIngresoTardio(row, entradaCliente) {
@@ -205,8 +216,10 @@ function calcularIngresoTardio(row, entradaCliente) {
 
 function calculatePronto(silent) {
   const row = pickCert(AUTO_PRONTO, el.calcCertPronto.value);
-  const r = calcularAutoPronto(row);
+  const r = calcularAutoPronto(row, prontoAdelanto);
+  const pct = r.adelanto === 18 ? '~47%' : '~55%';
 
+  if (el.prontoEntradaLabel) el.prontoEntradaLabel.textContent = `Entrada (inscripción + ${r.adelanto} cuotas)`;
   el.prontoCuota.textContent = fmtMoney2(r.cuota) + '/mes';
   el.prontoEntrada.textContent = fmtMoney2(r.entrada);
   el.prontoCuotasRestantes.textContent = r.cuotasRestantes;
@@ -214,13 +227,13 @@ function calculatePronto(silent) {
   el.calcResultPronto.classList.remove('hidden');
   el.calcResultTardio.classList.add('hidden');
 
-  const msg = `Hola Yehison, simulé el plan "Paga ~55% y llévate tu auto" (adelanto de 24 cuotas) para un certificado de ${fmtPrice(row.cert)}: entrada ${fmtMoney2(r.entrada)} y cuota de ${fmtMoney2(r.cuota)}/mes. ¿Me ayudas a confirmar los detalles?`;
+  const msg = `Hola Yehison, simulé el plan "Paga ${pct} y llévate tu auto" (adelanto de ${r.adelanto} cuotas) para un certificado de ${fmtPrice(row.cert)}: entrada ${fmtMoney2(r.entrada)} y cuota de ${fmtMoney2(r.cuota)}/mes. ¿Me ayudas a confirmar los detalles?`;
   el.prontoWhatsappBtn.href = `https://wa.me/51983311727?text=${encodeURIComponent(msg)}`;
 
-  el.leadAutoInteres.value = `Paga ~55% (adelanto de 24 cuotas) — certificado ${fmtPrice(row.cert)}`;
+  el.leadAutoInteres.value = `Paga ${pct} (adelanto de ${r.adelanto} cuotas) — certificado ${fmtPrice(row.cert)}`;
   el.leadCuotaEstimada.value = fmtMoney2(r.cuota) + '/mes';
 
-  if (!silent) trackEvent('calculate_quote', { plan: 'auto_pronto', certificado: row.cert, cuota: r.cuota });
+  if (!silent) trackEvent('calculate_quote', { plan: r.adelanto === 18 ? 'auto_pronto_18' : 'auto_pronto', certificado: row.cert, cuota: r.cuota });
   if (!silent) el.calcResultPronto.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
@@ -439,6 +452,7 @@ function bindEvents() {
 
   el.calcTabPronto.addEventListener('click', () => switchCalcTab('pronto'));
   el.calcTabTardio.addEventListener('click', () => switchCalcTab('tardio'));
+  if (el.calcTabPronto18) el.calcTabPronto18.addEventListener('click', () => switchCalcTab('pronto18'));
   el.calcBtn.addEventListener('click', calculateActive);
   // Recalcular al cambiar el valor o la inicial, sin tener que pulsar "Calcular"
   el.calcCertPronto.addEventListener('change', calculatePronto);

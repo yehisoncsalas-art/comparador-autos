@@ -183,6 +183,7 @@
       <div class="card sim-form">
         <div class="calc-tabs" role="tablist" aria-label="Tipo de plan">
           <button type="button" class="calc-tab active" id="calcTabPronto" data-plan="pronto" role="tab" aria-selected="true" aria-controls="calcGridPronto">Paga ~55% y llévate tu auto<span class="calc-tab-sub">Adelantas 24 cuotas · quedan 36</span></button>
+          <button type="button" class="calc-tab" id="calcTabPronto18" data-plan="pronto18" role="tab" aria-selected="false" aria-controls="calcGridPronto">Paga ~47% y llévate tu auto<span class="calc-tab-sub">Adelantas 18 cuotas · quedan 36</span></button>
           <button type="button" class="calc-tab" id="calcTabTardio" data-plan="tardio" role="tab" aria-selected="false" aria-controls="calcGridTardio">Entra con tu inicial<span class="calc-tab-sub">Ingresas en la cuota 30 · Plan de 50 cuotas</span></button>
         </div>
         <div id="calcGridPronto" class="calc-grid" role="tabpanel" aria-labelledby="calcTabPronto">
@@ -210,7 +211,7 @@
           <p class="eyebrow">Resultado referencial</p>
           <p>Elige el valor del vehículo y pulsa <b>Calcular</b> para ver tu cuota de referencia.</p>
         </div>
-        <!-- Resultado: Adelanto de 24 cuotas -->
+        <!-- Resultado: Adelanto de 24 o 18 cuotas -->
         <div id="calcResultPronto" class="card calc-result hidden">
           <span class="calc-entrega-note">Entrega referencial según cronograma oficial</span>
           <div class="calc-result-main">
@@ -218,7 +219,7 @@
             <span class="calc-result-value" id="prontoCuota">$0</span>
           </div>
           <div class="calc-result-grid">
-            <div class="calc-result-item"><span class="calc-result-sub-label">Entrada (inscripción + 24 cuotas)</span><span id="prontoEntrada">$0</span></div>
+            <div class="calc-result-item"><span class="calc-result-sub-label" id="prontoEntradaLabel">Entrada (inscripción + 24 cuotas)</span><span id="prontoEntrada">$0</span></div>
             <div class="calc-result-item"><span class="calc-result-sub-label">Cuotas restantes</span><span id="prontoCuotasRestantes">36</span></div>
             <div class="calc-result-item"><span class="calc-result-sub-label">Total a pagar</span><span id="prontoTotal">$0</span></div>
           </div>
@@ -451,7 +452,7 @@
 </div>
 
 <script src="data/cars.js?v=6"></script>
-<script src="js/app.js?v=4"></script>
-<script src="js/mejoras.js?v=3"></script>
+<script src="js/app.js?v=5"></script>
+<script src="js/mejoras.js?v=4"></script>
 </body>
 </html>
