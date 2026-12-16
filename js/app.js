@@ -774,7 +774,7 @@ function renderDetailModal(id) {
   ` : '';
 
   const planHtml = car.planEligible
-    ? `<span class="plan-badge">✓ Disponible con Maquilink (${car.planTypes || 'consultar'})</span>`
+    ? `<span class="plan-badge">✓ Financiable con fondo colectivo (${car.planTypes || 'consultar'})</span>`
     : '';
 
   const capHtml = capacityLabel(car)
@@ -871,7 +871,7 @@ function openCompareModal() {
     { label: 'Consumo', render: c => c.specs?.consumption ? c.specs.consumption + ' L/100km' : '—' },
     { label: 'Baúl', render: c => c.specs?.trunk ? c.specs.trunk + ' L' : '—' },
     { label: 'Airbags', render: c => c.specs?.airbags || '—' },
-    { label: 'Plan Maquilink', render: c => c.planEligible ? `Sí (${c.planTypes || ''})` : 'No' },
+    { label: 'Fondo colectivo', render: c => c.planEligible ? `Sí (${c.planTypes || ''})` : 'No' },
     { label: 'Video', render: c => `<a class="video-link" href="${youtubeSearchUrl(c)}" target="_blank" rel="noopener">▶ Ver</a>` },
     { label: 'Consultar', render: c => `<a class="btn-call btn-call-sm" href="tel:+51983311727">Llámame</a> <a class="whatsapp-link icon-link" href="${whatsappUrl(c)}" target="_blank" rel="noopener" aria-label="Enviar un mensaje sobre el ${c.brand} ${c.model}" title="Enviar un mensaje"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg></a>` },
   ];

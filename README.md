@@ -1,4 +1,4 @@
-# Comparador de Autos — Maquilink (versión de prueba)
+# Comparador de Autos — Yehison Cerpa, asesor de financiamiento vehicular
 
 Sitio estático para Cloudflare Pages, con una Pages Function que recibe los leads.
 
@@ -12,7 +12,7 @@ Mientras esa variable no esté definida, el visitante **no** verá un "Gracias" 
 
 ### 1. Crear el Google Apps Script (tú lo haces en tu cuenta de Google)
 
-1. Crea una hoja de Google Sheets, por ejemplo `Leads Comparador Maquilink`, con esta primera fila:
+1. Crea una hoja de Google Sheets, por ejemplo `Leads Página Web`, con esta primera fila:
    `fecha | nombre | celular | auto_interes | cuota_estimada | consentimiento`
 2. En esa hoja: **Extensiones → Apps Script**.
 3. Borra el código de ejemplo y pega este:
@@ -50,7 +50,7 @@ function doPost(e) {
 
 ### 2. Pegar esa URL en Cloudflare Pages
 
-En el proyecto `comparador-autos-maquilink`:
+En tu proyecto de Cloudflare Pages:
 
 1. **Settings → Environment variables** (Variables de entorno).
 2. Agrega `LEAD_WEBHOOK_URL` con la URL del Apps Script.

@@ -1,5 +1,5 @@
 // Recibe los leads del formulario "Prefiero que me contacten" de yehisoncerpa.pages.dev
-// (vía la función /api/lead de Cloudflare) y los guarda en la hoja "Leads Página Web Maquilink".
+// (vía la función /api/lead de Cloudflare) y los guarda en la hoja "Leads Página Web".
 // También envía un correo de aviso al dueño de la cuenta.
 
 const SHEET_ID = '1TchWT3wKCdifclXptINUrYqQZ9kFd3NgVrwLIce_7PM';

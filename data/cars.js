@@ -9017,7 +9017,7 @@ const CARS = [
       "seats": "3 adultos"
     },
     "images": [
-      "data/images/maqui-h100.jpg",
+      "data/images/foto-h100.jpg",
       "data/images/1wvmDigagpoK5kmAolwP0LhUg-rgAc_sk.jpg"
     ],
     "planEligible": true,
@@ -13468,7 +13468,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
-      "data/images/maqui-x70.jpg",
+      "data/images/foto-x70.jpg",
       "data/images/ad-x70fl.jpg",
       "https://lh3.googleusercontent.com/d/1ofr7_lHltuovkE9Lwl3HmaPVj-rLs3t_",
       "data/images/1mg1EA6OmxpI894EoXfxjl5JOYKTXfdaW.jpg"
@@ -14839,7 +14839,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
-      "data/images/maqui-soluto.jpg",
+      "data/images/foto-soluto.jpg",
       "data/images/1oeu6iXzJE9V6eM3a8wcDzhJpBnoVmphP.jpg"
     ],
     "planEligible": true,
@@ -15232,7 +15232,7 @@ const CARS = [
       "seats": "Tela/Cuero"
     },
     "images": [
-      "data/images/maqui-sportage.jpg",
+      "data/images/foto-sportage.jpg",
       "data/images/ad-sportage-verde.jpg",
       "data/images/1F1lj-_dYM4SAPEIH0G0E4kANnZRFkAcS.jpg"
     ],
@@ -23520,7 +23520,7 @@ const CARS = [
       "seats": "Tela/Cuero"
     },
     "images": [
-      "data/images/maqui-hilux.jpg",
+      "data/images/foto-hilux.jpg",
       "data/images/14BvUk1qUr6Nruf2dMaB69HL3JbNX9HNu.jpg"
     ],
     "planEligible": true,
@@ -23903,7 +23903,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
-      "data/images/maqui-rush.jpg",
+      "data/images/foto-rush.jpg",
       "data/images/11myNnVXZKWLenyvR3jtmJrgC0H214kCg.jpg"
     ],
     "planEligible": true,
@@ -24801,7 +24801,7 @@ const CARS = [
       "seats": "Tela"
     },
     "images": [
-      "data/images/maqui-isuzu.jpg"
+      "data/images/foto-isuzu.jpg"
     ],
     "planEligible": true,
     "planTypes": "Todos",
